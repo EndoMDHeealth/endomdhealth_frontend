@@ -1,0 +1,105 @@
+import { CheckCircle } from "lucide-react";
+import realFamilyConsultation from "@/assets/family-doctor-consultation.jpg";
+
+const WhyChooseSection = () => {
+  const leftFeatures = [
+    {
+      title: "Fast Appointments",
+      description:
+        "Care when you need it, not months later. Our streamlined scheduling gets your child seen quickly so care begins without delay.",
+    },
+    {
+      title: "Skip the Waiting Room",
+      description: "Save time by eliminating lengthy clinic waiting times with virtual consultations.",
+    },
+    {
+      title: "Direct Communication",
+      description: "Enjoy easy access to your specialist with prompt responses, without waiting days.",
+    },
+  ];
+
+  const rightFeatures = [
+    {
+      title: "Root Cause Treatment",
+      description: "Address the underlying causes of your child's endocrine issues for effective, long-term solutions.",
+    },
+    {
+      title: "Comprehensive Coaching",
+      description:
+        "Benefit from weekly nutrition and exercise coaching to support your child's optimal mental and physical health.",
+    },
+    {
+      title: "Meaningful Care",
+      description:
+        "We don't rush to get you out the door. We give your child the time and care needed to make a meaningful difference.",
+    },
+  ];
+
+  return (
+    <section className="py-8 bg-background">
+      <div className="container mx-auto px-4">
+        <div className="space-y-12">
+          {/* Header */}
+          <div className="text-center space-y-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground">
+              Why Choose <span className="text-primary">ENDO</span>
+              <span className="text-accent">MD</span> Health?
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+              We want to see your child thrive and deliver outstanding convenient care to achieve this result.
+            </p>
+          </div>
+
+          {/* Main Layout - Features around central image */}
+          <div className="relative max-w-6xl mx-auto">
+            <div className="grid lg:grid-cols-3 gap-8 items-center">
+              {/* Left Features */}
+              <div className="space-y-6">
+                {leftFeatures.map((feature, index) => (
+                  <div key={index} className="flex items-start space-x-4">
+                    <CheckCircle className="h-6 w-6 text-accent flex-shrink-0 mt-1" />
+                    <div className="space-y-2">
+                      <h3 className="font-bold text-foreground text-lg">{feature.title}</h3>
+                      <p className="text-base text-muted-foreground leading-relaxed">{feature.description}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Center Image */}
+              <div className="flex justify-center">
+                <div className="relative">
+                  {/* Yellow border circle */}
+                  <div className="w-80 h-80 rounded-full border-4 border-accent p-4">
+                    <div className="w-full h-full rounded-full overflow-hidden">
+                      <img
+                        src={realFamilyConsultation}
+                        alt="Pediatrician with mother and child consultation"
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Features */}
+              <div className="space-y-6">
+                {rightFeatures.map((feature, index) => (
+                  <div key={index} className="flex items-start space-x-4">
+                    <CheckCircle className="h-6 w-6 text-accent flex-shrink-0 mt-1" />
+                    <div className="space-y-2">
+                      <h3 className="font-bold text-foreground text-lg">{feature.title}</h3>
+                      <p className="text-base text-muted-foreground leading-relaxed">{feature.description}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default WhyChooseSection;
